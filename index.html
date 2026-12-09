@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adam Mateen — Independent Android &amp; Flutter Developer</title>
+  <meta name="description" content="Official developer page of Adam Mateen. Building playful, privacy-first Android apps and games for Google Play." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #f7f5f0;
+      --surface: #ffffff;
+      --ink: #111111;
+      --ink-muted: #52525b;
+      --hairline: #d6d3cb;
+      --accent: #e63900;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 42px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .vermilion-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      display: inline-block;
+    }
+
+    /* Hero Grid */
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 28px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hero-main {
+      grid-column: span 8;
+    }
+
+    .hero-aside {
+      grid-column: span 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 1px solid var(--hairline);
+      padding-left: 24px;
+    }
+
+    .eyebrow {
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      font-size: 1.06rem;
+      color: var(--ink-muted);
+      max-width: 560px;
+    }
+
+    .aside-block {
+      margin-bottom: 20px;
+    }
+
+    .aside-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .link-list a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .link-list a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Section Header */
+    .section-row {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      padding: 40px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .section-index {
+      grid-column: span 4;
+    }
+
+    .section-index .num {
+      font-size: 0.76rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .section-index h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-body {
+      grid-column: span 8;
+    }
+
+    /* Featured App Card */
+    .editorial-card {
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border: 1px solid var(--hairline);
+      color: var(--ink-muted);
+    }
+
+    .pill-accent {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .editorial-card h3 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .editorial-card p {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1.5px solid var(--ink);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-solid {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    .btn-solid:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    /* Mini-Games Spec Table */
+    .spec-table {
+      border-top: 1px solid var(--ink);
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 0.88rem;
+    }
+
+    .spec-row span:first-child {
+      font-weight: 600;
+    }
+
+    .spec-row span:last-child {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Craft Grid */
+    .craft-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .craft-item {
+      border-top: 1.5px solid var(--ink);
+      padding-top: 14px;
+    }
+
+    .craft-item .craft-kicker {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .craft-item h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .craft-item p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Contact Box */
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      padding: 24px;
+    }
+
+    .contact-box p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      max-width: 420px;
+    }
+
+    /* Footer */
+    footer {
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    footer a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-main, .hero-aside, .section-index, .section-body {
+        grid-column: span 12;
+      }
+      .hero-aside {
+        border-left: none;
+        border-top: 1px solid var(--hairline);
+        padding-left: 0;
+        padding-top: 20px;
+      }
+      .editorial-card, .craft-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <a href="#" class="brand">Adam Mateen</a>
+      <nav class="nav-links">
+        <a href="#apps">Apps</a>
+        <a href="#craft">Principles</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <span class="status-tag mono">
+        <span class="vermilion-dot"></span>
+        Google Play Studio
+      </span>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-main">
+        <div class="eyebrow mono">Independent Mobile &amp; Game Software</div>
+        <h1>Thoughtful Android apps built with clarity and craft.</h1>
+        <p class="hero-lead">
+          I'm <strong>Adam Mateen</strong>, an independent Flutter and Android developer creating lightweight, privacy-first mobile experiences and kid-friendly games for Google Play.
+        </p>
+      </div>
+      <aside class="hero-aside">
+        <div class="aside-block">
+          <div class="aside-label mono">Profiles</div>
+          <div class="link-list">
+            <a href="https://github.com/adam-mateen" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/adam-mateen-43953322/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+        <div class="aside-block" style="margin-bottom: 0;">
+          <div class="aside-label mono">Developer Support</div>
+          <div class="link-list">
+            <a href="mailto:adam.air.support@gmail.com">adam.air.support@gmail.com</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 01 / Release -->
+    <section id="apps" class="section-row">
+      <div class="section-index">
+        <div class="num mono">01 / Release</div>
+        <h2>Featured on Google Play</h2>
+      </div>
+      <div class="section-body">
+        <div class="editorial-card">
+          <div>
+            <div class="pill-row mono">
+              <span class="pill pill-accent">Flutter</span>
+              <span class="pill">Android</span>
+              <span class="pill">Ages 6–8</span>
+            </div>
+            <h3>MaeveRunner</h3>
+            <p>
+              A curated suite of screen-smart mini-games designed for kids ages 6–8. Built with responsive touch controls, clear visual feedback, and zero intrusive clutter.
+            </p>
+            <div class="btn-row">
+              <a href="privacy.html" class="btn btn-solid">Privacy Policy</a>
+              <a href="#contact" class="btn btn-outline">App Support</a>
+            </div>
+          </div>
+
+          <div class="spec-table" aria-label="MaeveRunner mini-games">
+            <div class="spec-row">
+              <span>Tic-Tac-Toe</span>
+              <span class="mono">Strategy</span>
+            </div>
+            <div class="spec-row">
+              <span>Memory Match</span>
+              <span class="mono">Focus</span>
+            </div>
+            <div class="spec-row">
+              <span>Maze Explorer</span>
+              <span class="mono">Logic</span>
+            </div>
+            <div class="spec-row">
+              <span>Spelling Test</span>
+              <span class="mono">Words</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Principles -->
+    <section id="craft" class="section-row">
+      <div class="section-index">
+        <div class="num mono">02 / Stack</div>
+        <h2>Engineering &amp; Principles</h2>
+      </div>
+      <div class="section-body">
+        <div class="craft-grid">
+          <div class="craft-item">
+            <div class="craft-kicker mono">Framework</div>
+            <h3>Flutter &amp; Dart</h3>
+            <p>Smooth 60fps interfaces, custom layouts, and consistent performance across phones and tablets.</p>
+          </div>
+          <div class="craft-item">
+            <div class="craft-kicker mono">Platform</div>
+            <h3>Google Play Ready</h3>
+            <p>Clean Material standards, adaptive icons, and reliable offline-capable app experiences.</p>
+          </div>
+          <div class="craft-item">
+            <div class="craft-kicker mono">Trust</div>
+            <h3>Privacy-First</h3>
+            <p>Minimal permissions, transparent policies, and family-safe design by default.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Contact -->
+    <section id="contact" class="section-row" style="border-bottom: none; padding-bottom: 24px;">
+      <div class="section-index">
+        <div class="num mono">03 / Support</div>
+        <h2>Contact &amp; Verification</h2>
+      </div>
+      <div class="section-body">
+        <div class="contact-box">
+          <p>
+            For app support, feedback, or Google Play developer inquiries, please reach out directly via email.
+          </p>
+          <a href="mailto:adam.air.support@gmail.com" class="btn btn-solid">adam.air.support@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="border-top: 1.5px solid var(--ink);">
+      <span>© <span id="year"></span> Adam Mateen · Hosted on GitHub Pages</span>
+      <div style="display: flex; gap: 18px;">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://github.com/adam-mateen" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/adam-mateen-43953322/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
